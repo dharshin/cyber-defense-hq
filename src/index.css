@@ -1,0 +1,430 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-deep: #070b14;
+    --bg-surface: #0d1322;
+    --bg-card: #11192c;
+    --bg-card-hover: #17223a;
+    --terminal-green: #10b981;
+    --cyber-cyan: #22d3ee;
+    --neon-pink: #f472b6;
+    --warning-amber: #fbbf24;
+    --threat-red: #f87171;
+  }
+
+  html {
+    font-size: 16px;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    overscroll-behavior-y: none;
+  }
+
+  html[data-text-size="default"] {
+    font-size: 16px;
+  }
+
+  html[data-text-size="large"] {
+    font-size: 17.5px;
+  }
+
+  html[data-text-size="xl"] {
+    font-size: 19px;
+  }
+
+  body {
+    background-color: var(--bg-deep);
+    color: #e2e8f0;
+    font-family: 'Chakra Petch', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    min-height: 100dvh;
+    overscroll-behavior-y: none;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  }
+
+  .font-cyber {
+    font-family: 'Orbitron', 'Chakra Petch', sans-serif;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #090e1a;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #38bdf8;
+}
+
+/* Subtle Cyber Grid & Ambient Radial Glow */
+.cyber-grid {
+  background-color: #070b14;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -15%, rgba(34, 211, 238, 0.12), transparent),
+    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(244, 114, 182, 0.08), transparent),
+    linear-gradient(to right, rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+}
+
+/* Optional Retro CRT Scanlines Overlay */
+.crt-overlay {
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%,
+    rgba(0, 0, 0, 0.22) 50%
+  );
+  background-size: 100% 3px;
+  pointer-events: none;
+}
+
+.crt-vignette {
+  box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+}
+
+/* Subtle Text Glows (kept refined for readability) */
+.glow-green {
+  text-shadow: 0 0 12px rgba(16, 185, 129, 0.45);
+}
+
+.glow-cyan {
+  text-shadow: 0 0 12px rgba(34, 211, 238, 0.45);
+}
+
+.glow-pink {
+  text-shadow: 0 0 12px rgba(244, 114, 182, 0.45);
+}
+
+.glow-amber {
+  text-shadow: 0 0 12px rgba(251, 191, 36, 0.45);
+}
+
+.glow-red {
+  text-shadow: 0 0 12px rgba(248, 113, 113, 0.45);
+}
+
+/* Smooth UI Animations */
+@keyframes radar-sweep {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.animate-radar {
+  animation: radar-sweep 4.5s linear infinite;
+}
+
+.clip-radar-wedge {
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in-up 0.22s ease-out;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-toast {
+  animation: toast-in 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Touch & iPad Ergonomics */
+.touch-manipulation {
+  touch-action: manipulation;
+}
+
+.touch-pan-y {
+  touch-action: pan-y;
+}
+
+.touch-none {
+  touch-action: none;
+}
+
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.safe-bottom {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0px));
+}
+
+.safe-x {
+  padding-left: max(1rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1rem, env(safe-area-inset-right, 0px));
+}
+
+.tactile-key {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 0.08s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tactile-key:active {
+  transform: scale(0.96);
+}
+
+.touch-scroll {
+  -webkit-overflow-scrolling: touch;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* iPad Touch-Friendly Range Slider (32px glowing thumb) */
+.ipad-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  height: 36px;
+  touch-action: none;
+}
+
+.ipad-range::-webkit-slider-runnable-track {
+  height: 10px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, rgba(244, 114, 182, 0.35), rgba(34, 211, 238, 0.35));
+  border: 1px solid rgba(244, 114, 182, 0.4);
+}
+
+.ipad-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #f472b6, #ec4899);
+  border: 3px solid #fdf2f8;
+  box-shadow: 0 0 14px rgba(244, 114, 182, 0.65);
+  margin-top: -11px;
+  transition: transform 0.1s ease;
+}
+
+.ipad-range:active::-webkit-slider-thumb {
+  transform: scale(1.12);
+}
+
+.ipad-range::-moz-range-track {
+  height: 10px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, rgba(244, 114, 182, 0.35), rgba(34, 211, 238, 0.35));
+  border: 1px solid rgba(244, 114, 182, 0.4);
+}
+
+.ipad-range::-moz-range-thumb {
+  width: 30px;
+  height: 30px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #f472b6, #ec4899);
+  border: 3px solid #fdf2f8;
+  box-shadow: 0 0 14px rgba(244, 114, 182, 0.65);
+}
+
+@keyframes laser-flash {
+  0% { opacity: 0.95; }
+  100% { opacity: 0; }
+}
+
+.animate-laser-flash {
+  animation: laser-flash 0.28s ease-out forwards;
+}
+
+/* =========================================================
+   Cyber Academy Kid-Friendly Lesson Animations
+   ========================================================= */
+@keyframes float-gentle {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+
+.animate-float {
+  animation: float-gentle 3.2s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float-gentle 4.4s ease-in-out infinite;
+}
+
+@keyframes hook-bob {
+  0%, 100% { transform: translateY(0px) rotate(-3deg); }
+  50% { transform: translateY(10px) rotate(3deg); }
+}
+
+.animate-hook-bob {
+  animation: hook-bob 2.6s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+@keyframes magnifier-scan {
+  0%, 100% { transform: translateX(-34px) translateY(0px) rotate(-6deg); }
+  50% { transform: translateX(38px) translateY(-4px) rotate(6deg); }
+}
+
+.animate-magnifier {
+  animation: magnifier-scan 3.4s ease-in-out infinite;
+}
+
+@keyframes packet-flow {
+  0% { transform: translateX(-18px); opacity: 0; }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { transform: translateX(255px); opacity: 0; }
+}
+
+.animate-packet-flow {
+  animation: packet-flow 3.4s linear infinite;
+}
+
+@keyframes virus-bounce {
+  0% { transform: translateX(-14px) scale(0.92); opacity: 0; }
+  14% { opacity: 1; }
+  52% { transform: translateX(104px) scale(1.06); opacity: 1; }
+  62% { transform: translateX(88px) translateY(-16px) rotate(-18deg) scale(0.95); opacity: 0.95; }
+  85% { transform: translateX(46px) translateY(-28px) rotate(-42deg) scale(0.5); opacity: 0.25; }
+  100% { transform: translateX(30px) translateY(-34px) rotate(-55deg) scale(0.2); opacity: 0; }
+}
+
+.animate-virus-bounce {
+  animation: virus-bounce 3.2s ease-in-out infinite;
+}
+
+@keyframes shield-glow {
+  0%, 100% { opacity: 0.65; filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.55)); }
+  50% { opacity: 1; filter: drop-shadow(0 0 18px rgba(34, 211, 238, 0.85)); }
+}
+
+.animate-shield-glow {
+  animation: shield-glow 2.2s ease-in-out infinite;
+}
+
+@keyframes radio-ripple {
+  0% { transform: scale(0.35); opacity: 0.9; }
+  100% { transform: scale(1.85); opacity: 0; }
+}
+
+.animate-radio-ripple {
+  animation: radio-ripple 2.1s ease-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes electric-flow {
+  to { stroke-dashoffset: -36; }
+}
+
+.animate-electric {
+  stroke-dasharray: 9 9;
+  animation: electric-flow 1.3s linear infinite;
+}
+
+@keyframes gear-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-gear-spin {
+  animation: gear-spin 6s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.animate-gear-spin-rev {
+  animation: gear-spin 5s linear infinite reverse;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes pop-bounce {
+  0% { transform: scale(0.75); opacity: 0; }
+  65% { transform: scale(1.06); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.animate-pop-bounce {
+  animation: pop-bounce 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes shake-gentle {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+.animate-shake {
+  animation: shake-gentle 0.32s ease-in-out;
+}
+
+@keyframes avalanche-drop {
+  0% { transform: translateY(-16px) rotate(0deg); opacity: 0; }
+  20% { opacity: 1; }
+  85% { opacity: 0.9; }
+  100% { transform: translateY(82px) rotate(160deg); opacity: 0; }
+}
+
+.animate-avalanche {
+  animation: avalanche-drop 1.4s ease-in infinite;
+}
+
+@keyframes blink-cursor {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.animate-cursor {
+  animation: blink-cursor 1s step-end infinite;
+}
+
+@keyframes conveyor-belt {
+  from { background-position: 0 0; }
+  to { background-position: 32px 0; }
+}
+
+.animate-conveyor {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(34, 211, 238, 0.22) 0px,
+    rgba(34, 211, 238, 0.22) 10px,
+    transparent 10px,
+    transparent 32px
+  );
+  background-size: 32px 100%;
+  animation: conveyor-belt 1.2s linear infinite;
+}
+
